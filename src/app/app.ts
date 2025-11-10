@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {Component} from '@angular/core';
+import {HeaderComponent} from "./deep-drive/header/header";
+import {ServerStatusComponent} from "./deep-drive/dashboard/server-status/server-status";
+import {TrafficComponent} from "./deep-drive/dashboard/traffic/traffic";
+import {TicketsComponent} from "./deep-drive/dashboard/tickets/tickets";
+import {DashboardItemComponent} from "./deep-drive/dashboard/dashboard-item/dashboard-item";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+    imports: [
+        HeaderComponent,
+        ServerStatusComponent,
+        TrafficComponent,
+        TicketsComponent,
+        DashboardItemComponent
+    ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('angular-project');
+export class AppComponent {
+
+
 }
