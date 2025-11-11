@@ -1,12 +1,21 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {Component} from '@angular/core';
+import {LifecycleComponent} from "./lifecycle/lifecycle";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+    imports: [LifecycleComponent],
+  templateUrl: './app.html'
 })
-export class App {
-  protected readonly title = signal('angular-project');
+export class AppComponent {
+    lifecycleComponentIsVisible = false;
+    lifecycleInputText = 'Some Random Number: ' + Math.random() * 100;
+
+    onToggleLifecycleComponentVisibility() {
+        this.lifecycleComponentIsVisible = !this.lifecycleComponentIsVisible;
+    }
+
+    onChangeLifecycleInputText() {
+        this.lifecycleInputText = 'Some Random Number: ' + Math.random() * 100;
+    }
+
 }
